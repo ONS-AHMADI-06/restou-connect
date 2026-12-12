@@ -219,7 +219,7 @@ Measured results:
 ## 👥 Authors
 
 - **Ons Ahmadi** — [@ONS-AHMADI-06](https://github.com/ONS-AHMADI-06)
-- *Binôme — to be completed*
+- *Binôme — Refka Barhoumi*
 
 Supervised by **Dr. Yassine Saoudi** · LSI3 · Faculty of Sciences and Techniques of Sidi Bouzid (FST-SBZ)
 
