@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RestoU Connect - Espace gestionnaire</title>
+  <link rel="stylesheet" href="gestionnaire.css">
+</head>
+<body>
+
+  <!-- ================= MENU LATÉRAL ================= -->
+  <aside class="menu-lateral">
+    <div class="logo">
+      <img src="logo.png" alt="Logo RestoU Connect">
+      <div class="logo-texte"><span>RestoU</span><span class="orange">Connect</span></div>
+    </div>
+
+    <nav id="navigation">
+      <a href="#haut" class="actif">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Tableau de bord</a>
+      <a href="#section-cartes">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Cartes étudiantes</a>
+      <a href="#section-ventes">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 10h6M9 14h4"/></svg>Tickets &amp; Ventes</a>
+      <a href="#section-menu">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 9V7M10 7h4"/></svg>Menus</a>
+      <a href="#section-tourniquets">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 3v18M19 3v18M5 8h14M9 8v5l6 3"/></svg>Tourniquets</a>
+      <a href="#section-parametres">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Paramètres</a>
+    </nav>
+
+    <div class="campus"><img src="fst.jpg" alt="FST Sidi Bouzid" onerror="this.remove()"></div>
+    <div class="fac">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/><path d="M5 9h4M5 12h4M15 9h4M15 12h4"/></svg>
+      <div><strong>FST Sidi Bouzid</strong><small>Restaurant Universitaire</small></div>
+    </div>
+  </aside>
+
+  <!-- ================= CONTENU ================= -->
+  <div class="contenu" id="haut">
+
+    <header class="entete">
+      <div class="titre">
+        <h1>Espace Gestionnaire</h1>
+        <p>Gestion du restaurant universitaire</p>
+      </div>
+      <div id="etat" class="etat ko">Connexion…</div>
+      <div class="separateur"></div>
+      <button id="cloche" class="cloche" title="Alertes">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span id="nb-alertes" class="pastille cache">0</span>
+      </button>
+      <div class="profil">
+        <div class="avatar"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <div><strong>Gestionnaire</strong><small>Admin</small></div>
+        <svg class="ic chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </header>
+
+    <!-- Indicateurs : gRPC unaire Statistiques -->
+    <section class="kpis">
+      <div class="kpi orange">
+        <svg class="ic ic-kpi" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" transform="rotate(-35 12 12)"/><path d="M10 10l4 4" /></svg>
+        <div><div class="libelle">Tickets vendus aujourd'hui</div><div id="k-ventes" class="valeur">—</div></div>
+        <div id="k-ventes-t" class="tendance"></div>
+        <svg class="ic decor" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" transform="rotate(-35 12 12)"/></svg>
+      </div>
+
+      <div class="kpi bleu">
+        <svg class="ic ic-kpi" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+        <div><div class="libelle">Recette du jour</div><div class="valeur"><span id="k-recette">—</span> <small>DT</small></div></div>
+        <div id="k-recette-t" class="tendance"></div>
+        <svg class="ic decor" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+      </div>
+
+      <div class="kpi violet">
+        <svg class="ic ic-kpi" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/></svg>
+        <div><div class="libelle">Cartes enregistrées</div><div id="k-cartes" class="valeur">—</div></div>
+        <div id="k-cartes-t" class="tendance"></div>
+        <svg class="ic decor" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+      </div>
+
+      <div class="kpi vert">
+        <svg class="ic ic-kpi" viewBox="0 0 24 24"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 14l3-4"/><circle cx="12" cy="15" r="1.5"/><path d="M6.5 11.5l1 .6M12 6.5v1M17.5 11.5l-1 .6"/></svg>
+        <div><div class="libelle">Lmax / Seuil S</div><div class="valeur"><span id="k-regles">—</span> <small>DT</small></div></div>
+        <svg class="jauge" viewBox="0 0 66 40">
+          <path class="fond-jauge" d="M7 35a26 26 0 0 1 52 0"/>
+          <path id="jauge-val" class="val-jauge" d="M7 35a26 26 0 0 1 52 0" pathLength="100" stroke-dasharray="0 100"/>
+        </svg>
+      </div>
+
+      <div class="kpi ciel" id="section-tourniquets">
+        <svg class="ic ic-kpi" viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/><path d="M7 8h10M10 8v5M14 8v5"/></svg>
+        <div><div class="libelle">Tourniquets connectés</div><div id="k-tourniquets" class="valeur">—</div></div>
+        <div class="tendance"><span id="k-tourniquets-etat" class="etiquette ko">Non connecté</span></div>
+        <svg class="ic decor" viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/><path d="M7 8h10"/></svg>
+      </div>
+    </section>
+
+    <!-- Cartes et menu : gRPC unaires CreerCarte, Recharger, PublierMenu -->
+    <section class="rangee formulaires" id="section-cartes">
+      <div class="panneau blob">
+        <h2><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/></svg>Créer une carte</h2>
+        <form id="form-creer">
+          <label>Identifiant</label>
+          <div class="champ"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <input name="id" placeholder="C001" maxlength="4" autocomplete="off" required></div>
+          <label>Nom de l'étudiant</label>
+          <div class="champ"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <input name="nom" placeholder="Prénom NOM" required></div>
+          <label>Solde initial (DT)</label>
+          <div class="champ"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+            <input name="solde" value="0" required></div>
+          <div class="centrer">
+            <button class="bouton" type="submit"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Créer la carte</button>
+          </div>
+          <div class="erreur"></div>
+        </form>
+      </div>
+
+      <div class="panneau blob bleute">
+        <h2><svg class="ic bleu" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M15 14h3"/></svg>Recharger une carte</h2>
+        <form id="form-recharger">
+          <label>Identifiant</label>
+          <div class="champ"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <input name="id" placeholder="C001" maxlength="4" autocomplete="off" required></div>
+          <label>Montant (DT)</label>
+          <div class="champ"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+            <input name="montant" placeholder="4" required></div>
+          <div class="centrer" style="margin-top:52px">
+            <button class="bouton" type="submit"><svg class="ic" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M15 14h3"/></svg>Recharger</button>
+          </div>
+          <div class="erreur"></div>
+        </form>
+      </div>
+
+      <div class="panneau menu-jour" id="section-menu">
+        <h2><svg class="ic orange" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 0-3 2-3 5v5h3v8"/></svg>Publier le menu du jour</h2>
+        <form id="form-menu">
+          <div class="zone">
+            <div>
+              <label>Menu</label>
+              <textarea name="menu" placeholder="Déjeuner : salade méchouia, couscous au poulet, orange" required></textarea>
+              <button class="bouton orange" type="submit"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Publier aux étudiants</button>
+              <div class="erreur"></div>
+            </div>
+            <div class="visuel">
+              <img src="plat.jpg" alt="Plat du jour" onerror="this.parentElement.classList.add('sans-image')">
+              <svg class="ic plat-ic" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 0-3 2-3 5v5h3v8"/></svg>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Ventes : flux serveur SuivreVentes -->
+    <section class="rangee graphiques" id="section-ventes">
+      <div class="panneau">
+        <div class="entete-panneau">
+          <h2><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>Évolution des ventes</h2>
+          <span class="selecteur">Cette semaine <svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+        </div>
+        <div class="graphique">
+          <div id="grille-y" class="grille-y"></div>
+          <div id="barres" class="barres"></div>
+        </div>
+        <div id="jours" class="jours"></div>
+      </div>
+
+      <div class="panneau">
+        <h2><svg class="ic" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Répartition des opérations</h2>
+        <div class="donut-zone">
+          <div id="donut" class="donut">
+            <div class="donut-centre"><div><strong id="d-total">0</strong>Opérations</div></div>
+          </div>
+          <ul class="legende">
+            <li><i style="background:var(--violet)"></i><span id="l-creations">Création de cartes (0 %)</span></li>
+            <li><i style="background:#2196f3"></i><span id="l-recharges">Recharges (0 %)</span></li>
+            <li><i style="background:var(--orange)"></i><span id="l-ventes">Tickets vendus (0 %)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panneau">
+        <h2><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activité en direct</h2>
+        <ul id="activite" class="activite">
+          <li class="vide">En attente d'événements…</li>
+        </ul>
+        <button id="voir-tout" class="lien" type="button">Voir tout l'historique
+          <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- Paramètres : gRPC ModifierLmax + flux client ImporterCartes -->
+    <section class="rangee deux" id="section-parametres">
+      <div class="panneau blob">
+        <h2><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Paramètres</h2>
+        <form id="form-lmax">
+          <label>Nouvelle valeur de Lmax (tickets par étudiant et par jour)</label>
+          <input name="lmax" placeholder="3" required>
+          <button class="bouton" type="submit">Appliquer à chaud</button>
+          <div class="erreur"></div>
+        </form>
+      </div>
+
+      <div class="panneau blob bleute">
+        <h2><svg class="ic bleu" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Importer des cartes (CSV)</h2>
+        <form id="form-import">
+          <label>Fichier au format id;nom;solde</label>
+          <input name="fichier" type="file" accept=".csv,.txt">
+          <button class="bouton" type="submit">Importer</button>
+          <div class="erreur"></div>
+        </form>
+        <ul id="bilan" class="bilan"></ul>
+      </div>
+    </section>
+
+    <footer>RestoU Connect · FST Sidi Bouzid · Ce site est un client gRPC du serveur central</footer>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="commun.js"></script>
+  <script src="gestionnaire.js"></script>
+</body>
+</html>

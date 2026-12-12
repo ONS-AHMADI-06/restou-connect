@@ -1,0 +1,18 @@
+# Fichiers compiles par Maven
+target/
+
+# Donnees de test (cartes.json)
+donnees/
+
+# Configuration des editeurs
+.vscode/
+.idea/
+*.iml
+
+# Secrets (ex. cle OpenAI) - ne jamais publier
+.env
+
+# Journaux et fichiers temporaires
+*.log
+hs_err_pid*
+*.tmp

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RestoU Connect - Contrôle d'accès</title>
+  <link rel="stylesheet" href="tourniquet.css">
+</head>
+<body>
+<div class="ecran">
+
+  <!-- Menu latéral -->
+  <aside class="lateral">
+    <img src="logo-restou.png" alt="RestoU Connect - Restaurant Universitaire" class="logo">
+    <nav id="navigation">
+      <a href="#" class="actif" data-action="accueil">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+      <a href="#" data-action="controle">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16M6 4v16M10 4v10M14 4v10M18 4v16M10 14h4"/></svg>Contrôle d'accès</a>
+      <a href="#" data-fenetre="historique">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historique des passages</a>
+      <a href="#" data-fenetre="statistiques">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 20V13M10 20V8M15 20V4M20 20v-9"/></svg>Statistiques</a>
+      <a href="#" data-fenetre="parametres">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Paramètres</a>
+    </nav>
+    <img src="borne-fac.jpg" alt="Restaurant universitaire de Sidi Bouzid" class="lateral-bas">
+  </aside>
+
+  <!-- Contenu -->
+  <main class="principal">
+    <span class="etoile e1">✦</span><span class="etoile e2">✦</span><span class="etoile e3">✦</span>
+
+    <section class="carte-principale">
+      <header class="entete">
+        <img src="icone-borne.png" alt="" class="icone-borne">
+        <div>
+          <h1>Contrôle d'accès - <span>Tourniquet <span id="id-borne">T2</span></span></h1>
+          <p>Gérez l'accès au restaurant universitaire en temps réel. <span class="trait"></span></p>
+        </div>
+        <!-- État de connexion gardé pour la logique (Paramètres), non affiché -->
+        <div hidden><span id="etat" class="etat ko"></span></div>
+      </header>
+
+      <div class="ligne">
+        <!-- Présenter la carte -->
+        <article class="panneau presenter" id="bloc-carte">
+          <h2><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="7" cy="15" r="1"/><path d="M11 15h2"/></svg>Présenter la carte</h2>
+          <p class="doux">Passez votre carte étudiante : un ticket du jour est consommé à chaque passage.</p>
+          <form id="form-passage" autocomplete="off">
+            <label for="carte">Identifiant de carte</label>
+            <div class="champ">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+              <input id="carte" placeholder="C001" maxlength="4" required>
+            </div>
+            <button class="bouton" type="submit">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg>
+              Présenter la carte</button>
+            <div id="erreur" class="erreur"></div>
+          </form>
+        </article>
+
+        <!-- Le tourniquet -->
+        <article class="panneau visuel">
+          <div id="porte" class="porte attente">
+            <img src="tourniquet-photo.jpg" alt="Tourniquet d'entrée">
+            <div id="badge" class="badge"></div>
+          </div>
+          <div id="info" class="info attente">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/></svg>
+            <div><strong id="r-titre">Présentez votre carte</strong><span id="r-detail">à droite ou à gauche si vous avez un ticket du jour.</span></div>
+          </div>
+        </article>
+
+        <!-- Derniers passages -->
+        <article class="panneau">
+          <div class="titre-ligne">
+            <h2><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Derniers passages</h2>
+            <button class="pilule" data-fenetre="historique">Voir tout →</button>
+          </div>
+          <ul id="historique" class="historique"><li class="vide">Aucun passage pour le moment.</li></ul>
+        </article>
+      </div>
+
+      <!-- Compteurs -->
+      <div class="compteurs">
+        <div class="compteur vert">
+          <span class="rond"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+          <div><small>Passages autorisés</small><strong id="nb-ok">0</strong></div>
+          <svg class="groupe" viewBox="0 0 64 48"><circle cx="32" cy="12" r="8"/><circle cx="14" cy="16" r="6"/><circle cx="50" cy="16" r="6"/><path d="M18 46c0-10 6-17 14-17s14 7 14 17zM2 44c0-8 5-13 12-13 3 0 5 1 7 2-3 3-5 7-5 11zM62 44c0-8-5-13-12-13-3 0-5 1-7 2 3 3 5 7 5 11z"/></svg>
+        </div>
+        <div class="compteur rouge">
+          <span class="rond"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          <div><small>Passages refusés</small><strong id="nb-refus">0</strong></div>
+          <svg class="groupe" viewBox="0 0 64 48"><circle cx="32" cy="12" r="8"/><circle cx="14" cy="16" r="6"/><path d="M18 46c0-10 6-17 14-17s14 7 14 17zM2 44c0-8 5-13 12-13 3 0 5 1 7 2-3 3-5 7-5 11z"/><circle cx="52" cy="36" r="10" fill="#fff"/><circle cx="52" cy="36" r="8"/><path d="M48.5 32.5l7 7M55.5 32.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Fenêtre : historique, statistiques, paramètres -->
+<div id="fenetre" class="voile cache">
+  <div class="boite">
+    <button id="fermer" class="fermer" aria-label="Fermer">×</button>
+    <h3 id="fenetre-titre"></h3>
+    <div id="fenetre-contenu"></div>
+  </div>
+</div>
+
+<script src="commun.js"></script>
+<script src="tourniquet.js"></script>
+</body>
+</html>

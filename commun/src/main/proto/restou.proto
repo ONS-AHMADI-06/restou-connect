@@ -1,0 +1,91 @@
+// Contrat gRPC du gestionnaire (variante V2, exigence A7).
+// Maven (protobuf-maven-plugin) génère automatiquement les classes Java à partir de ce fichier.
+syntax = "proto3";
+
+package restou;
+
+option java_multiple_files = true;
+option java_package = "tn.fstsbz.restou.commun.grpc";
+option java_outer_classname = "RestouProto";
+
+service ServiceGestion {
+  // --- Unaires : une requête, une réponse ---
+  rpc CreerCarte (CreerCarteRequete) returns (CarteReponse);
+  rpc Recharger (RechargerRequete) returns (CarteReponse);
+  rpc PublierMenu (MenuRequete) returns (Accuse);
+  rpc ModifierLmax (LmaxRequete) returns (Accuse);
+  rpc Statistiques (StatistiquesRequete) returns (StatistiquesReponse);
+
+  // --- Flux SERVEUR : une requête, puis le serveur envoie des événements en continu ---
+  rpc SuivreVentes (SuiviRequete) returns (stream Evenement);
+
+  // --- Flux CLIENT : le client envoie plusieurs cartes, le serveur répond une fois à la fin ---
+  rpc ImporterCartes (stream CreerCarteRequete) returns (BilanImport);
+}
+
+message CreerCarteRequete {
+  string id = 1;
+  string nom = 2;
+  int64 solde_initial_millimes = 3;
+}
+
+message RechargerRequete {
+  string id = 1;
+  int64 montant_millimes = 2;
+}
+
+message CarteReponse {
+  string id = 1;
+  string nom = 2;
+  int64 solde_millimes = 3;
+  int32 tickets_achetes_aujourdhui = 4;
+  int32 tickets_disponibles = 5;
+}
+
+message MenuRequete {
+  string menu = 1;
+}
+
+message LmaxRequete {
+  int32 lmax = 1;
+}
+
+message Accuse {
+  string message = 1;
+}
+
+message StatistiquesRequete {
+}
+
+message StatistiquesReponse {
+  int32 ventes_du_jour = 1;
+  int64 recette_millimes = 2;
+  int32 nombre_cartes = 3;
+  int32 lmax = 4;
+  int64 seuil_alerte_millimes = 5;
+  repeated string tourniquets_connectes = 6;
+}
+
+message SuiviRequete {
+}
+
+message Evenement {
+  enum Type {
+    INCONNU = 0;        // proto3 : la première valeur d'une énumération doit être 0
+    VENTE = 1;
+    SOLDE_FAIBLE = 2;
+    MENU_PUBLIE = 3;
+    ALERTE = 4;
+  }
+  Type type = 1;
+  string id_carte = 2;
+  int64 solde_millimes = 3;
+  string message = 4;
+  int64 horodatage_ms = 5;
+}
+
+message BilanImport {
+  int32 crees = 1;
+  int32 refuses = 2;
+  repeated string erreurs = 3;
+}

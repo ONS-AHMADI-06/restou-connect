@@ -1,0 +1,6 @@
+# id;nom;solde initial en DT
+C101;Etudiant import 1;4
+C102;Etudiant import 2;10
+C103;Etudiant import 3;2,5
+C1;Format invalide;5
+C101;Doublon;3
